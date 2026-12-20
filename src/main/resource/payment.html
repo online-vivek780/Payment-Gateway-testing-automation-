@@ -1,0 +1,16 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Demo Payment Gateway</title>
+<style>body{font-family:Arial;background:#f2f5f9;padding:24px}nav,.box{max-width:600px;margin:12px auto;padding:20px;background:white;border-radius:9px}nav{background:#123b63}nav a{color:white;margin-right:20px}label{display:block;margin-top:12px;font-weight:bold}input:not([type=checkbox]),select{width:100%;padding:10px;margin-top:5px;box-sizing:border-box}button{padding:10px 16px;margin:10px 6px 0 0;background:#1769aa;color:white;border:0;border-radius:5px}.method{background:#536b80}#cardFields,#upiFields{display:none}#message{margin-top:15px;font-weight:bold}</style></head><body>
+<nav><a href="payment.html" id="homeLink">Home</a><a href="payment.html#payment" id="paymentLink">Payment</a><a href="help.html" target="_blank" id="helpLink">Help (new tab)</a></nav>
+<div class="box"><h2>Demo Payment Gateway</h2><p>Practice only — no real payment is processed.</p><h3 id="payment">Choose Payment Method</h3>
+<button class="method" id="cardOption" onclick="showMethod('card')">Card</button><button class="method" id="upiOption" onclick="showMethod('upi')">UPI</button>
+<select id="method"><option value="">-- Select payment method --</option><option value="card">Card</option><option value="upi">UPI</option></select>
+<div id="cardFields"><label>Card Holder Name</label><input id="cardName"><label>Card Number</label><input id="cardNumber"><label>Expiry Date</label><input id="expiry"><label>CVV</label><input id="cvv"></div>
+<div id="upiFields"><label>UPI ID</label><input id="upiId"></div>
+<label><input type="checkbox" id="terms"> I agree to terms and conditions</label>
+<button id="payButton" onclick="pay()">Pay Now</button><button id="resetButton" onclick="resetForm()">Reset</button><div id="message"></div></div>
+<script>
+function showMethod(m){document.getElementById('method').value=m;document.getElementById('cardFields').style.display=m==='card'?'block':'none';document.getElementById('upiFields').style.display=m==='upi'?'block':'none';}
+document.getElementById('method').addEventListener('change',function(){showMethod(this.value);});
+function resetForm(){['cardName','cardNumber','expiry','cvv','upiId'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('method').value='';document.getElementById('terms').checked=false;document.getElementById('cardFields').style.display='none';document.getElementById('upiFields').style.display='none';document.getElementById('message').textContent='Form reset';}
+function pay(){var m=document.getElementById('method').value,msg=document.getElementById('message');if(!m){msg.textContent='Please select a payment method';return;}if(!document.getElementById('terms').checked){msg.textContent='Please accept the terms';return;}if(m==='card'&&(!cardName.value||!cardNumber.value||!expiry.value||!cvv.value)){msg.textContent='Please fill all card details';return;}if(m==='upi'&&!upiId.value){msg.textContent='Please enter UPI ID';return;}msg.textContent='Demo payment successful';}
+</script></body></html>
