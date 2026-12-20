@@ -1,4 +1,4 @@
-# Payment Gateway Automation Testing – Version 2
+# Payment Gateway Automation Testing
 
 Beginner-friendly Eclipse Maven project using Java, Selenium WebDriver and TestNG.
 Covers all eight requested topics: Text, Button, Checkbox, Click, Keys, Navigation, Manage and Windows.
