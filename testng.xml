@@ -1,0 +1,4 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Payment Gateway Selenium Topics"><test name="All Topics"><classes>
+<class name="com.payment.TextTest"/><class name="com.payment.ButtonTest"/><class name="com.payment.CheckboxTest"/><class name="com.payment.ClickTest"/><class name="com.payment.KeysTest"/><class name="com.payment.NavigationTest"/><class name="com.payment.ManageTest"/><class name="com.payment.WindowsTest"/>
+</classes></test></suite>
